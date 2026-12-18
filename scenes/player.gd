@@ -28,12 +28,21 @@ func _physics_process(delta: float) -> void:
 	animate()
 	
 	
-func animate():
-	if direction != 0:
-		$AnimatedSprite2D.flip_h = direction < 0
-	$AnimatedSprite2D.play("walking" if direction else "idle")
-	if velocity.y != 0:
-		$AnimatedSprite2D.play("jump" if velocity.y else "idle")
-	if Input.is_action_pressed("attack"):
-		$AnimatedSprite2D.play("attack1")
-		
+func animate() -> void:
+	var flip: bool = direction < 0.0
+	var anim := "idle"
+	if not is_on_floor():
+		anim = "jump"
+	elif direction != 0.0:
+		anim = "walk"
+
+	for sprite in [$Body, $sword, $shield]:
+		if direction != 0.0:
+			sprite.flip_h = flip
+		if sprite is AnimatedSprite2D:
+			if sprite == $sword and Input.is_action_pressed("attack"):
+				sprite.play("attack")
+			elif sprite == $shield and Input.is_action_pressed("shield"):
+				sprite.play("shield")
+			else:
+				sprite.play(anim)
