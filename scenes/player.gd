@@ -10,6 +10,7 @@ var swinging := false
 
 func _ready() -> void:
 	$sword.animation_finished.connect(func(): swinging = false)
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
