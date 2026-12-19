@@ -971,7 +971,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_silcf"]
@@ -1121,7 +1121,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1147,7 +1147,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack1",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1190,7 +1190,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yhy7t"]
@@ -1409,14 +1409,20 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_quprc"]
 size = Vector2(15, 29)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_quprc"]
-radius = 127.47549
+radius = 136.01471
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vl8oi"]
+radius = 101.00495
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iks0n"]
+radius = 25.495098
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_quprc"]
 
@@ -1453,37 +1459,45 @@ animation = &"shield"
 autoplay = "idle"
 
 [node name="skeleton" type="CharacterBody2D" parent="Entities" unique_id=452593357]
-position = Vector2(96, 17)
+position = Vector2(96, 24)
 script = ExtResource("5_n34uq")
 
 [node name="skeleton_body" type="AnimatedSprite2D" parent="Entities/skeleton" unique_id=958671343]
-scale = Vector2(0.7, 0.7)
+scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_quprc")
-animation = &"attack1"
+animation = &"walk"
 autoplay = "idle"
 
 [node name="skeleton_arms" type="AnimatedSprite2D" parent="Entities/skeleton" unique_id=892001090]
-scale = Vector2(0.7, 0.7)
+scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_u7ylo")
-animation = &"attack1"
+animation = &"walk"
 autoplay = "idle"
-frame = 6
-frame_progress = 1.0
 
 [node name="skeleton_legs" type="AnimatedSprite2D" parent="Entities/skeleton" unique_id=1206832635]
-scale = Vector2(0.7, 0.7)
+scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_mxb62")
-animation = &"attack"
+animation = &"walk"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/skeleton" unique_id=1495947788]
 position = Vector2(2, 4)
 shape = SubResource("RectangleShape2D_quprc")
 
-[node name="Area2D" type="Area2D" parent="Entities/skeleton" unique_id=1006520370]
+[node name="DetectionArea" type="Area2D" parent="Entities/skeleton" unique_id=1006520370]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/skeleton/Area2D" unique_id=2103372016]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/skeleton/DetectionArea" unique_id=2103372016]
 shape = SubResource("CircleShape2D_quprc")
+
+[node name="RangedArea" type="Area2D" parent="Entities/skeleton" unique_id=1230195899]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/skeleton/RangedArea" unique_id=1889640858]
+shape = SubResource("CircleShape2D_vl8oi")
+
+[node name="MeleeArea" type="Area2D" parent="Entities/skeleton" unique_id=375456356]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/skeleton/MeleeArea" unique_id=469265478]
+shape = SubResource("CircleShape2D_iks0n")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=639057162]
 
@@ -1496,5 +1510,9 @@ position = Vector2(80.99999, 96)
 scale = Vector2(4.890625, 1)
 texture = ExtResource("5_lrl65")
 
-[connection signal="body_entered" from="Entities/skeleton/Area2D" to="Entities/skeleton" method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="Entities/skeleton/Area2D" to="Entities/skeleton" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Entities/skeleton/DetectionArea" to="Entities/skeleton" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Entities/skeleton/DetectionArea" to="Entities/skeleton" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Entities/skeleton/RangedArea" to="Entities/skeleton" method="_on_ranged_area_body_entered"]
+[connection signal="body_exited" from="Entities/skeleton/RangedArea" to="Entities/skeleton" method="_on_ranged_area_body_exited"]
+[connection signal="body_entered" from="Entities/skeleton/MeleeArea" to="Entities/skeleton" method="_on_melee_area_body_entered"]
+[connection signal="body_exited" from="Entities/skeleton/MeleeArea" to="Entities/skeleton" method="_on_melee_area_body_exited"]
