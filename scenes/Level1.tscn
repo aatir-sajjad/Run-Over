@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://2gvywjnrfyop" path="res://scenes/player.gd" id="1_bwv4p"]
 [ext_resource type="Texture2D" uid="uid://cy1boj053xrww" path="res://assets/sprite/sword.png" id="3_dw26h"]
 [ext_resource type="Texture2D" uid="uid://8spstd2tw82k" path="res://assets/sprite/shield.png" id="4_lrl65"]
+[ext_resource type="Texture2D" uid="uid://cbebaj4b0shag" path="res://icon.svg" id="5_lrl65"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iks0n"]
 size = Vector2(10, 21)
@@ -415,7 +416,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack",
-"speed": 12.0
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -788,3 +789,8 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2076387006]
 position = Vector2(1, 31)
 shape = SubResource("WorldBoundaryShape2D_quprc")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=993648991]
+position = Vector2(80.99999, 96)
+scale = Vector2(4.890625, 1)
+texture = ExtResource("5_lrl65")

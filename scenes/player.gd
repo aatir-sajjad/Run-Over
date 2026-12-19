@@ -1,10 +1,15 @@
 extends CharacterBody2D
 
 
-const SPEED = 200.0
+var SPEED = 200.0
 const JUMP_VELOCITY = -300.0
 var direction = 0.0
 var is_attacking = false
+
+var swinging := false
+
+func _ready() -> void:
+	$sword.animation_finished.connect(func(): swinging = false)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -29,20 +34,25 @@ func _physics_process(delta: float) -> void:
 	
 	
 func animate() -> void:
-	var flip: bool = direction < 0.0
-	var anim := "idle"
-	if not is_on_floor():
-		anim = "jump"
-	elif direction != 0.0:
-		anim = "walk"
+	var move := "jump" if not is_on_floor() else ("walk" if direction != 0.0 else "idle")
+	var shielding := Input.is_action_pressed("shield")
 
-	for sprite in [$Body, $sword, $shield]:
-		if direction != 0.0:
-			sprite.flip_h = flip
-		if sprite is AnimatedSprite2D:
-			if sprite == $sword and Input.is_action_pressed("attack"):
-				sprite.play("attack")
-			elif sprite == $shield and Input.is_action_pressed("shield"):
-				sprite.play("shield")
-			else:
-				sprite.play(anim)
+	if Input.is_action_just_released("attack") and not shielding and not swinging:
+		swinging = true
+		$sword.play("attack")
+	if direction != 0.0:
+		for s in [$Body, $sword, $shield]:
+			s.flip_h = direction < 0.0
+	$Body.play(move)
+	if not swinging:
+		$sword.play(move)
+	if shielding:
+		if $shield.animation != "shield":
+			$shield.play("shield")
+			if $shield.frame == 1 and $shield.is_playing():
+				SPEED = 100
+				$shield.pause()
+	elif Input.is_action_just_released("shield"):
+		$shield.play(move)
+	else:
+		$shield.play(move)
