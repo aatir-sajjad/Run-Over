@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://8spstd2tw82k" path="res://assets/sprite/shield.png" id="4_lrl65"]
 [ext_resource type="Texture2D" uid="uid://cck178andqda7" path="res://assets/sprite/sekeleton.png" id="5_ecr63"]
 [ext_resource type="Texture2D" uid="uid://cbebaj4b0shag" path="res://icon.svg" id="5_lrl65"]
+[ext_resource type="Script" uid="uid://ps76v7gxyacv" path="res://scripts/skeleton.gd" id="5_n34uq"]
 [ext_resource type="Texture2D" uid="uid://be7ixgrx4ryxm" path="res://assets/sprite/skeleton_arms.png" id="6_n34uq"]
 [ext_resource type="Texture2D" uid="uid://cfqugxm146cym" path="res://assets/sprite/skeleton_legs.png" id="7_kbo48"]
 
@@ -1414,6 +1415,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_quprc"]
 size = Vector2(15, 29)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_quprc"]
+radius = 127.47549
+
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_quprc"]
 
 [node name="Node2D" type="Node2D" unique_id=424183238]
@@ -1421,6 +1425,7 @@ size = Vector2(15, 29)
 [node name="Entities" type="Node2D" parent="." unique_id=360053066]
 
 [node name="Player" type="CharacterBody2D" parent="Entities" unique_id=631648564]
+position = Vector2(-91, 0)
 script = ExtResource("1_bwv4p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Player" unique_id=2047647015]
@@ -1447,16 +1452,17 @@ sprite_frames = SubResource("SpriteFrames_vl8oi")
 animation = &"shield"
 autoplay = "idle"
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="Entities" unique_id=452593357]
+[node name="skeleton" type="CharacterBody2D" parent="Entities" unique_id=452593357]
 position = Vector2(96, 17)
+script = ExtResource("5_n34uq")
 
-[node name="skeleton_body" type="AnimatedSprite2D" parent="Entities/CharacterBody2D" unique_id=958671343]
+[node name="skeleton_body" type="AnimatedSprite2D" parent="Entities/skeleton" unique_id=958671343]
 scale = Vector2(0.7, 0.7)
 sprite_frames = SubResource("SpriteFrames_quprc")
 animation = &"attack1"
 autoplay = "idle"
 
-[node name="skeleton_arms" type="AnimatedSprite2D" parent="Entities/CharacterBody2D" unique_id=892001090]
+[node name="skeleton_arms" type="AnimatedSprite2D" parent="Entities/skeleton" unique_id=892001090]
 scale = Vector2(0.7, 0.7)
 sprite_frames = SubResource("SpriteFrames_u7ylo")
 animation = &"attack1"
@@ -1464,15 +1470,20 @@ autoplay = "idle"
 frame = 6
 frame_progress = 1.0
 
-[node name="skeleton_legs" type="AnimatedSprite2D" parent="Entities/CharacterBody2D" unique_id=1206832635]
+[node name="skeleton_legs" type="AnimatedSprite2D" parent="Entities/skeleton" unique_id=1206832635]
 scale = Vector2(0.7, 0.7)
 sprite_frames = SubResource("SpriteFrames_mxb62")
 animation = &"attack"
 autoplay = "idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/CharacterBody2D" unique_id=1495947788]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/skeleton" unique_id=1495947788]
 position = Vector2(2, 4)
 shape = SubResource("RectangleShape2D_quprc")
+
+[node name="Area2D" type="Area2D" parent="Entities/skeleton" unique_id=1006520370]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/skeleton/Area2D" unique_id=2103372016]
+shape = SubResource("CircleShape2D_quprc")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=639057162]
 
@@ -1484,3 +1495,6 @@ shape = SubResource("WorldBoundaryShape2D_quprc")
 position = Vector2(80.99999, 96)
 scale = Vector2(4.890625, 1)
 texture = ExtResource("5_lrl65")
+
+[connection signal="body_entered" from="Entities/skeleton/Area2D" to="Entities/skeleton" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Entities/skeleton/Area2D" to="Entities/skeleton" method="_on_area_2d_body_exited"]
