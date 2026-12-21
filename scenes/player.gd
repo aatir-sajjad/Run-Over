@@ -1,14 +1,19 @@
 extends CharacterBody2D
 class_name Player
 
+@onready var sword_hitbox := $swordhitbox
+@onready var sword_shape := $swordhitbox/CollisionShape2D
+
 var SPEED = 200.0
 const JUMP_VELOCITY = -300.0
 var direction = 0.0
 var is_attacking = false
-
 var swinging := false
+const SwordDamage = 25
+var facing_left = false
 
 func _ready() -> void:
+	sword_shape.disabled = true
 	$sword.animation_finished.connect(func(): swinging = false)
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
@@ -40,10 +45,18 @@ func animate() -> void:
 
 	if Input.is_action_just_released("attack") and not shielding and not swinging:
 		swinging = true
+		sword_shape.disabled = false
 		$sword.play("attack")
+	else:
+		sword_shape.disabled = true
 	if direction != 0.0:
 		for s in [$Body, $sword, $shield]:
 			s.flip_h = direction < 0.0
+			if direction < 0.0:
+				facing_left = true
+			else:
+				facing_left = false
+			$swordhitbox.scale.x = -1.0 if facing_left else 1.0
 	$Body.play(move)
 	if not swinging:
 		$sword.play(move)
@@ -56,4 +69,12 @@ func animate() -> void:
 	elif Input.is_action_just_released("shield"):
 		$shield.play(move)
 	else:
+		facing_left = false
 		$shield.play(move)
+
+
+
+
+func _on_swordhitbox_body_entered(body: Node2D) -> void:
+	if body.has_method("take_damage"):
+		body.take_damage(SwordDamage)

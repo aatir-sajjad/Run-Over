@@ -6,9 +6,10 @@ var target: Player = null
 var ranged_area: bool = false
 var melee_area: bool = false
 var seen: bool = false
-var direction
+var direction: float = 0.0
 var skeleton_anim := ""
 @onready var detection_area := $DetectionArea/CollisionShape2D
+var health := 200
 
 func _ready() -> void:
 	pass
@@ -44,7 +45,7 @@ func got_seen() -> void:
 	if target != null and seen:
 		detection_area.scale = Vector2(2.0, 2.0)
 	else:
-		detection_area.scale = Vector2.ONE
+		detection_area.scale = Vector2.ONE 
 		
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
@@ -64,7 +65,7 @@ func get_state() -> String:
 
 func animate() -> void:
 	var state := get_state()
-	var skeleton_anim := "walk" if state == "chase" else ("idle" if state in ["idle", "melee", "ranged"] else state)
+	var skeleton_anim := "walk" i state == "chase" else ("idle" if state in ["idle", "melee", "ranged"] else state)
 	
 	
 	if direction != 0.0:
@@ -80,21 +81,29 @@ func animate() -> void:
 	
 
 func _on_ranged_area_body_entered(body: Node2D) -> void:
-	if body == target:
+	if body is Player:
 		ranged_area = true
 
 
 func _on_ranged_area_body_exited(body: Node2D) -> void:
-	if body == target:
+	if body is Player:
 		ranged_area = false
 
 
 func _on_melee_area_body_entered(body: Node2D) -> void:
-	if body == target:
+	if body is Player:
 		melee_area = true
 
 
 
 func _on_melee_area_body_exited(body: Node2D) -> void:
-	if body == target:
+	if body is Player:
 		melee_area = false
+
+func take_damage(amount: int):
+	health -= amount
+	$AnimationPlayer.play("hurt")
+	if health <= 0:
+		die()
+func die():
+	queue_free()
