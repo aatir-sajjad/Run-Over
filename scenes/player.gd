@@ -4,13 +4,15 @@ class_name Player
 @onready var sword_hitbox := $swordhitbox
 @onready var sword_shape := $swordhitbox/CollisionShape2D
 
-var SPEED = 200.0
-const JUMP_VELOCITY = -300.0
-var direction = 0.0
-var is_attacking = false
+var SPEED := 200.0
+const JUMP_VELOCITY := -300.0
+var direction := 0.0
+var is_attacking := false
 var swinging := false
-const SwordDamage = 25
-var facing_left = false
+const SwordDamage := 25
+var facing_left := false
+var player_health := 100
+var player_is_dead := false
 
 func _ready() -> void:
 	sword_shape.disabled = true
@@ -72,9 +74,26 @@ func animate() -> void:
 		facing_left = false
 		$shield.play(move)
 
-
-
-
 func _on_swordhitbox_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
 		body.take_damage(SwordDamage)
+
+func player_take_damage(damage):
+	if player_is_dead:
+		return
+	player_health -= damage
+	$AnimationPlayer.play("hurt")
+	if player_health <= 0:
+		player_die()
+
+func player_die():
+	if player_is_dead:
+		return
+	
+	player_is_dead = true
+	velocity = Vector2.ZERO
+	$CollisionShape2D.set_deferred("disabled", true)
+	
+	$AnimationPlayer.play("hurt")
+	await $AnimationPlayer.animation_finished
+	queue_free()

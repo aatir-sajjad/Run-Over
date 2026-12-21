@@ -1,5 +1,8 @@
 extends CharacterBody2D
 
+@onready var staff_hitbox := $staff_hitbox
+@onready var staff_shape := $staff_hitbox/CollisionShape2D
+@onready var detection_area := $DetectionArea/CollisionShape2D
 
 var speed := 100
 var target: Player = null
@@ -8,8 +11,9 @@ var melee_area: bool = false
 var seen: bool = false
 var direction: float = 0.0
 var skeleton_anim := ""
-@onready var detection_area := $DetectionArea/CollisionShape2D
-var health := 200
+var health := 100
+var is_dead := false
+var staff_damage := 20
 
 func _ready() -> void:
 	pass
@@ -17,6 +21,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if is_dead:
+		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		
@@ -65,7 +71,7 @@ func get_state() -> String:
 
 func animate() -> void:
 	var state := get_state()
-	var skeleton_anim := "walk" i state == "chase" else ("idle" if state in ["idle", "melee", "ranged"] else state)
+	var skeleton_anim := "walk" if state == "chase" else ("idle" if state in ["idle", "melee", "ranged"] else state)
 	
 	
 	if direction != 0.0:
@@ -101,9 +107,28 @@ func _on_melee_area_body_exited(body: Node2D) -> void:
 		melee_area = false
 
 func take_damage(amount: int):
+	if is_dead:
+		return
 	health -= amount
 	$AnimationPlayer.play("hurt")
 	if health <= 0:
 		die()
 func die():
+	if is_dead:
+		return
+	
+	is_dead = true
+	velocity = Vector2.ZERO
+	velocity.y = 0.0
+	$CollisionShape2D.set_deferred("disabled", true)
+	
+	$skeleton_legs.play("die")
+	$skeleton_body.play("die")
+	$skeleton_arms.play("die")
+	await $skeleton_body.animation_finished
 	queue_free()
+
+
+func _on_staff_hitbox_body_entered(body: Node2D) -> void:
+	if body.has_method("player_take_damage"):
+		body.player_take_damage(staff_damage)
