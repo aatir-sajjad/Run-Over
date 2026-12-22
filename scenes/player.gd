@@ -43,7 +43,7 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction * current_speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
+		velocity.x = move_toward(velocity.x, 0, current_speed)
 
 	move_and_slide()
 	animate()
@@ -54,14 +54,13 @@ func animate() -> void:
 	var shielding := Input.is_action_pressed("shield")
 	if Input.is_action_just_released("attack") and not shielding and not swinging:
 		swinging = true
-		sword_shape.disabled = false
+		sword_shape.set_deferred("disabled", false)
 		$sword.play("attack")
 	if direction != 0.0:
 		for s in [$Body, $sword, $shield]:
 			s.flip_h = direction < 0.0
-			if direction < 0.0:
-				facing_left = true
-			$swordhitbox.scale.x = -1.0 if facing_left else 1.0
+		facing_left = direction < 0.0
+		$swordhitbox.scale.x = -1.0 if facing_left else 1.0
 	$Body.play(move)
 	if not swinging:
 		$sword.play(move)
@@ -75,7 +74,6 @@ func animate() -> void:
 		shield = false
 		$shield.play(move)
 	else:
-		facing_left = false
 		$shield.play(move)
 
 func _on_swordhitbox_body_entered(body: Node2D) -> void:
@@ -98,5 +96,4 @@ func player_die():
 	velocity = Vector2.ZERO
 	$CollisionShape2D.set_deferred("disabled", true)
 	
-
 	queue_free()
