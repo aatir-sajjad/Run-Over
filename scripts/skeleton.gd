@@ -14,11 +14,10 @@ var skeleton_anim := ""
 var health := 100
 var is_dead := false
 var staff_damage := 20
+var can_attack := true
 
 func _ready() -> void:
-	pass
-
-
+	staff_shape.set_deferred("disabled", true)
 
 func _physics_process(delta: float) -> void:
 	if is_dead:
@@ -39,6 +38,9 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	got_seen()
 	animate()
+	if (ranged_area or melee_area) and can_attack:
+		attack_with_staff()
+
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -77,6 +79,7 @@ func animate() -> void:
 	if direction != 0.0:
 		for s in [$skeleton_body, $skeleton_legs, $skeleton_arms]:
 			s.flip_h = direction > 0.0
+		staff_hitbox.scale.x = 1.0 if direction > 0.0 else -1.0
 	
 	$skeleton_legs.play(skeleton_anim)
 	$skeleton_body.play(skeleton_anim)
@@ -106,6 +109,26 @@ func _on_melee_area_body_exited(body: Node2D) -> void:
 	if body is Player:
 		melee_area = false
 
+func attack_with_staff():
+	can_attack = false
+
+	staff_shape.set_deferred("disabled", false)
+	$skeleton_arms.play("attack1" if melee_area else "attack")
+	await get_tree().create_timer(0.25).timeout
+	if is_dead:
+		return
+	for body in staff_hitbox.get_overlapping_bodies():
+		print("HIT: ", body.name, " | ", body.get_class())
+		if body is Player:
+			body.player_take_damage(staff_damage)
+			break
+	staff_shape.set_deferred("disabled", true)
+	await get_tree().create_timer(0.75).timeout
+	if is_dead:
+		return
+	can_attack = true
+
+
 func take_damage(amount: int):
 	if is_dead:
 		return
@@ -127,8 +150,3 @@ func die():
 	$skeleton_arms.play("die")
 	await $skeleton_body.animation_finished
 	queue_free()
-
-
-func _on_staff_hitbox_body_entered(body: Node2D) -> void:
-	if body.has_method("player_take_damage"):
-		body.player_take_damage(staff_damage)

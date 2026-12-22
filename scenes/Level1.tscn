@@ -1661,6 +1661,7 @@ position = Vector2(-91, 0)
 script = ExtResource("1_bwv4p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Player" unique_id=2047647015]
+light_mask = 2
 position = Vector2(1, 2.5)
 shape = SubResource("RectangleShape2D_iks0n")
 debug_color = Color(0, 0.6, 0.69803923, 1)
@@ -1687,6 +1688,8 @@ autoplay = "idle"
 [node name="swordhitbox" type="Area2D" parent="Entities/Player" unique_id=1870028605]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Player/swordhitbox" unique_id=1167526413]
+light_mask = 4
+visibility_layer = 8
 position = Vector2(13.75, -0.5)
 shape = SubResource("RectangleShape2D_u7ylo")
 disabled = true
@@ -1718,6 +1721,7 @@ autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/skeleton" unique_id=1495947788]
 visible = false
+light_mask = 8
 position = Vector2(2, 4)
 shape = SubResource("RectangleShape2D_quprc")
 
@@ -1745,6 +1749,8 @@ libraries/ = SubResource("AnimationLibrary_jxjwb")
 [node name="staff_hitbox" type="Area2D" parent="Entities/skeleton" unique_id=261163594]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/skeleton/staff_hitbox" unique_id=830732889]
+light_mask = 16
+visibility_layer = 2
 position = Vector2(-7.625, -2)
 shape = SubResource("RectangleShape2D_vl8oi")
 disabled = true
