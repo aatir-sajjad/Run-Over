@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://darud3f1qaeqg"
-path="res://.godot/imported/shield.png-f3254afa4153c02355f7093820810d6e.ctex"
+uid="uid://xq0tg1bqjqus"
+path="res://.godot/imported/skeleton_projectile.png-a04e491de4df273282b8baaf60249bca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/aseprite/shield.png"
-dest_files=["res://.godot/imported/shield.png-f3254afa4153c02355f7093820810d6e.ctex"]
+source_file="res://assets/sprite/skeleton_projectile.png"
+dest_files=["res://.godot/imported/skeleton_projectile.png-a04e491de4df273282b8baaf60249bca.ctex"]
 
 [params]
 

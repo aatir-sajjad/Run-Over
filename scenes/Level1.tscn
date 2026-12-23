@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cwf0ni28y11k0"]
 
 [ext_resource type="Texture2D" uid="uid://7b4414jjhc4s" path="res://assets/sprite/knight.png" id="1_6ovph"]
-[ext_resource type="Script" uid="uid://2gvywjnrfyop" path="res://scenes/player.gd" id="1_bwv4p"]
+[ext_resource type="Script" uid="uid://2gvywjnrfyop" path="res://scripts/player.gd" id="1_bwv4p"]
 [ext_resource type="Texture2D" uid="uid://cy1boj053xrww" path="res://assets/sprite/sword.png" id="3_dw26h"]
-[ext_resource type="Texture2D" uid="uid://8spstd2tw82k" path="res://assets/sprite/shield.png" id="4_lrl65"]
+[ext_resource type="Texture2D" uid="uid://darud3f1qaeqg" path="res://assets/sprite/shield.png" id="4_lrl65"]
 [ext_resource type="Texture2D" uid="uid://cck178andqda7" path="res://assets/sprite/sekeleton.png" id="5_ecr63"]
 [ext_resource type="Texture2D" uid="uid://cbebaj4b0shag" path="res://icon.svg" id="5_lrl65"]
 [ext_resource type="Script" uid="uid://ps76v7gxyacv" path="res://scripts/skeleton.gd" id="5_n34uq"]
@@ -643,6 +643,26 @@ region = Rect2(128, 0, 64, 64)
 atlas = ExtResource("4_lrl65")
 region = Rect2(192, 0, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfn05"]
+atlas = ExtResource("4_lrl65")
+region = Rect2(0, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7rh1o"]
+atlas = ExtResource("4_lrl65")
+region = Rect2(64, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4m7m"]
+atlas = ExtResource("4_lrl65")
+region = Rect2(128, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02n6m"]
+atlas = ExtResource("4_lrl65")
+region = Rect2(192, 384, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfwqb"]
+atlas = ExtResource("4_lrl65")
+region = Rect2(256, 384, 64, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_53jta"]
 atlas = ExtResource("4_lrl65")
 region = Rect2(0, 0, 64, 64)
@@ -779,6 +799,21 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3wjl3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfn05")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7rh1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4m7m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02n6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfwqb")
 }],
 "loop": 0,
 "name": &"die",
@@ -1378,7 +1413,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack1",
-"speed": 10.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1707,7 +1742,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_quprc"]
-size = Vector2(15, 29)
+size = Vector2(15, 21.5)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_quprc"]
 radius = 136.01471
@@ -1761,7 +1796,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vl8oi"]
-size = Vector2(16.75, 23)
+size = Vector2(34, 29)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_quprc"]
 
@@ -1829,7 +1864,7 @@ autoplay = "idle"
 [node name="skeleton_arms" type="AnimatedSprite2D" parent="Entities/skeleton" unique_id=892001090]
 scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_u7ylo")
-animation = &"die"
+animation = &"attack1"
 autoplay = "idle"
 
 [node name="skeleton_legs" type="AnimatedSprite2D" parent="Entities/skeleton" unique_id=1206832635]
@@ -1841,7 +1876,7 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/skeleton" unique_id=1495947788]
 visible = false
 light_mask = 8
-position = Vector2(2, 4)
+position = Vector2(2, 0.25)
 shape = SubResource("RectangleShape2D_quprc")
 
 [node name="DetectionArea" type="Area2D" parent="Entities/skeleton" unique_id=1006520370]
@@ -1861,7 +1896,6 @@ collision_mask = 2
 shape = SubResource("CircleShape2D_vl8oi")
 
 [node name="MeleeArea" type="Area2D" parent="Entities/skeleton" unique_id=375456356]
-visible = false
 collision_layer = 0
 collision_mask = 2
 
@@ -1878,7 +1912,7 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/skeleton/staff_hitbox" unique_id=830732889]
 light_mask = 16
 visibility_layer = 2
-position = Vector2(-7.625, -2)
+position = Vector2(-13, -3.5)
 shape = SubResource("RectangleShape2D_vl8oi")
 disabled = true
 

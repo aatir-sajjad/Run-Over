@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var staff_hitbox := $staff_hitbox
 @onready var staff_shape := $staff_hitbox/CollisionShape2D
 @onready var detection_area := $DetectionArea/CollisionShape2D
+@onready var staff_projectile : Area2D = $"../staff_projectile"
 
 var speed := 100
 var target: Player = null
