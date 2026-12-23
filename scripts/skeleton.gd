@@ -25,7 +25,6 @@ func _physics_process(delta: float) -> void:
 		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-		
 	if target != null:
 		direction = signf(target.global_position.x - global_position.x)
 		if ranged_area or melee_area:
@@ -80,7 +79,7 @@ func animate() -> void:
 	if direction != 0.0:
 		for s in [$skeleton_body, $skeleton_legs, $skeleton_arms]:
 			s.flip_h = direction > 0.0
-		staff_hitbox.scale.x = 1.0 if direction > 0.0 else -1.0
+		staff_hitbox.scale.x = 1.0 if direction < 0.0 else -1.0
 	
 	$skeleton_legs.play(anim_name)
 	$skeleton_body.play(anim_name)

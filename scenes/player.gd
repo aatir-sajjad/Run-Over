@@ -4,6 +4,7 @@ class_name Player
 @onready var sword_hitbox := $swordhitbox
 @onready var sword_shape := $swordhitbox/CollisionShape2D
 
+
 const speed := 200.0
 const shield_speed := 100.0
 const JUMP_VELOCITY := -300.0
@@ -13,7 +14,7 @@ var swinging := false
 var shield := false
 const SwordDamage := 25
 var facing_left := false
-var player_health := 10
+var player_health := 200
 var player_is_dead := false
 
 func _ready() -> void:
@@ -25,6 +26,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 func _physics_process(delta: float) -> void:
+
 	if player_is_dead:
 		return
 	# Add the gravity.
@@ -95,5 +97,19 @@ func player_die():
 	player_is_dead = true
 	velocity = Vector2.ZERO
 	$CollisionShape2D.set_deferred("disabled", true)
+	sword_shape.set_deferred("disabled", true)
 	
+	var dead_cam = Camera2D.new()
+	get_parent().add_child(dead_cam)
+	if has_node("Camera2D"):
+		dead_cam.global_position = $Camera2D.global_position
+		dead_cam.zoom = $Camera2D.zoom
+	else:
+		dead_cam.global_position = global_position
+	dead_cam.make_current()
+	
+	$Body.play("die")
+	$sword.play("die")
+	$shield.play("die")
+	await $Body.animation_finished
 	queue_free()
