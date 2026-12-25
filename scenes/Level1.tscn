@@ -1413,7 +1413,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack1",
-"speed": 7.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1774,7 +1774,7 @@ length = 0.001
 
 [sub_resource type="Animation" id="Animation_4dyl1"]
 resource_name = "hurt"
-length = 0.26666668
+length = 0.23333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1915,6 +1915,11 @@ visibility_layer = 2
 position = Vector2(-13, -3.5)
 shape = SubResource("RectangleShape2D_vl8oi")
 disabled = true
+
+[node name="Marker2D" type="Marker2D" parent="Entities/skeleton" unique_id=1614204392]
+position = Vector2(-9, 2)
+
+[node name="Timer" type="Timer" parent="Entities/skeleton" unique_id=1292110353]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=639057162]
 

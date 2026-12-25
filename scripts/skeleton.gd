@@ -1,9 +1,12 @@
 extends CharacterBody2D
 
+@export var projectile_scene: PackedScene
+
 @onready var staff_hitbox := $staff_hitbox
 @onready var staff_shape := $staff_hitbox/CollisionShape2D
 @onready var detection_area := $DetectionArea/CollisionShape2D
-@onready var staff_projectile : Area2D = $"../staff_projectile"
+@onready var muzzle: Marker2D = $Marker2D
+@onready var projectile_timer: Timer = $Timer
 
 var speed := 100
 var target: Player = null
@@ -39,9 +42,10 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	got_seen()
 	animate()
-	if (ranged_area or melee_area) and can_attack:
+	if melee_area and can_attack:
 		attack_with_staff()
-
+	if ranged_area and can_attack:
+		attack_with_magic()
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -114,13 +118,15 @@ func attack_with_staff():
 	can_attack = false
 	staff_hitbox.monitoring = true
 	staff_shape.set_deferred("disabled", false)
-	$skeleton_arms.play("attack1" if melee_area else "attack")
 	await get_tree().create_timer(0.25).timeout
 	if is_dead:
 		return
 	for body in staff_hitbox.get_overlapping_bodies():
 		if body is Player:
-			body.player_take_damage(staff_damage)
+			if body.shield:
+				print("blocked")
+			else:
+				body.player_take_damage(staff_damage)
 			break
 	staff_shape.set_deferred("disabled", true)
 	staff_hitbox.monitoring = false
@@ -129,6 +135,22 @@ func attack_with_staff():
 		return
 	can_attack = true
 
+func attack_with_magic():
+	if projectile_scene == null or target == null:
+		return
+	can_attack = false
+	await get_tree().create_timer(0.3).timeout
+	if not is_dead:
+		var projectile := projectile_scene.instantiate()
+		get_parent().add_child(projectile)
+		projectile.global_position = muzzle.global_position
+		projectile.projectile_direction = Vector2(direction if direction != 0.0 else 1.0, 0.0)
+		if projectile.has_node("AnimatedSprite2D"):
+			projectile.get_node("AnimatedSprite2D").flip_h = projectile.projectile_direction.x < 0.0
+
+		await get_tree().create_timer(0.75).timeout
+		if not is_dead:
+			can_attack = true
 
 func take_damage(amount: int):
 	if is_dead:
