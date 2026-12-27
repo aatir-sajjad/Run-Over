@@ -136,21 +136,26 @@ func attack_with_staff():
 	can_attack = true
 
 func attack_with_magic():
-	if projectile_scene == null or target == null:
+	if projectile_scene == null or target == null or muzzle == null:
 		return
 	can_attack = false
 	await get_tree().create_timer(0.3).timeout
-	if not is_dead:
+	if not is_dead and target != null and muzzle != null:
 		var projectile := projectile_scene.instantiate()
 		get_parent().add_child(projectile)
 		projectile.global_position = muzzle.global_position
-		projectile.projectile_direction = Vector2(direction if direction != 0.0 else 1.0, 0.0)
+		var dir := direction if direction != 0.0 else 1.0
+		if "projectile_direction" in projectile:
+			projectile.projectile_direction = Vector2(dir, 0.0)
+		if "projectile_damage" in projectile:
+			projectile.projectile_damage = staff_damage
 		if projectile.has_node("AnimatedSprite2D"):
-			projectile.get_node("AnimatedSprite2D").flip_h = projectile.projectile_direction.x < 0.0
-
-		await get_tree().create_timer(0.75).timeout
-		if not is_dead:
-			can_attack = true
+			var sprite := projectile.get_node("AnimatedSprite2D")
+			sprite.flip_h = dir > 0.0
+			sprite.play("projectile")
+	await get_tree().create_timer(1.75).timeout
+	if not is_dead:
+		can_attack = true
 
 func take_damage(amount: int):
 	if is_dead:
