@@ -34,8 +34,10 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+	if Input.is_action_pressed("jump"):
+		$jump_buffer.start()
+		if !$jump_buffer.is_stopped() and is_on_floor():
+			velocity.y = JUMP_VELOCITY
 		
 	shield = Input.is_action_pressed("shield")
 	var current_speed := shield_speed if shield else speed
